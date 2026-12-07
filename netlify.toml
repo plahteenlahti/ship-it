@@ -1,0 +1,14 @@
+[build]
+  command = "bun run build"
+  publish = "out"
+
+[build.environment]
+  # Netlify Server needs Node.js 24 or later.
+  NODE_VERSION = "24"
+  # The site is a static export, so the Next.js runtime adapter is not needed.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+  # Optional "Sign in with Netlify": the client ID of the OAuth app "Ship It: The Game".
+  # A client ID is public by design. The app's redirect URI is https://ship-it.netli.fyi/auth
+  NEXT_PUBLIC_NETLIFY_CLIENT_ID = "EHMmET61wj-eUZIUQqHJM3PdtgTAI24U0PISIE7jV90"
+
+# The game server (netlify/server/index.ts) sets its own path and scale.
